@@ -1,0 +1,175 @@
+.draggable-component {
+  user-select: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.draggable-component:hover {
+  border-color: rgba(0,123,255,0.3);
+  box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+}
+
+.draggable-component.selected {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+}
+
+.draggable-component.dragging {
+  opacity: 0.8;
+  transform: rotate(1deg);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  z-index: 1000 !important;
+}
+
+.selection-outline {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px dashed #007bff;
+  border-radius: 6px;
+  pointer-events: none;
+  animation: selection-dash 1.5s linear infinite;
+  background: rgba(0,123,255,0.05);
+}
+
+@keyframes selection-dash {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+/* Component-specific styling */
+.component-led {
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.2), 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.component-led:hover {
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.3), 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.led-glow {
+  transition: all 0.3s ease;
+}
+
+.component-led:hover .led-glow {
+  box-shadow: 0 0 10px currentColor;
+}
+
+.component-resistor {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  background: linear-gradient(135deg, #d4af37 0%, #f4e76e 50%, #d4af37 100%) !important;
+}
+
+.component-resistor:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+.component-arduino {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15), inset 0 1px 2px rgba(255,255,255,0.2);
+  transition: all 0.2s ease;
+}
+
+.component-arduino:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+.component-button {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.1s ease;
+}
+
+.component-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Pin styling */
+.component-pin {
+  background: #ffd700;
+  border: 1px solid #b8860b;
+  border-radius: 50%;
+  cursor: crosshair;
+  transition: all 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.draggable-component:hover .component-pin,
+.component-pin.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.component-pin:hover {
+  background: #ffed4e;
+  transform: scale(1.5);
+  border-color: #9d7c0d;
+  box-shadow: 0 0 8px rgba(255,215,0,0.6);
+}
+
+/* Component animations */
+@keyframes component-added {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-5deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.draggable-component.newly-added {
+  animation: component-added 0.6s ease-out;
+}
+
+/* Multi-selection styling */
+.draggable-component.multi-selected {
+  border-color: #28a745;
+  box-shadow: 0 0 0 2px rgba(40,167,69,0.25);
+}
+
+.draggable-component.multi-selected .selection-outline {
+  border-color: #28a745;
+  background: rgba(40,167,69,0.05);
+}
+
+/* Component labels (for debugging/development) */
+.component-debug-label {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: monospace;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1000;
+}
+
+/* Error state */
+.draggable-component.error {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 2px rgba(220,53,69,0.25);
+  animation: component-error 0.5s ease-in-out;
+}
+
+@keyframes component-error {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}

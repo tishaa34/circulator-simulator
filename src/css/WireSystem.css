@@ -1,0 +1,237 @@
+.wire-system {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.wire-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.wire-svg path {
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));
+}
+
+.wire-svg path:hover {
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.wire-pin {
+  pointer-events: auto;
+  transition: all 0.2s ease;
+  z-index: 200;
+  position: relative;
+}
+
+.wire-pin::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.wire-pin:hover::before {
+  opacity: 0.3;
+  transform: scale(1.5);
+}
+
+.wire-pin.source-pin {
+  animation: source-pin-pulse 1s ease-in-out infinite;
+}
+
+@keyframes source-pin-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% { 
+    transform: scale(1.2);
+    box-shadow: 0 0 16px currentColor;
+  }
+}
+
+.wire-pin.wiring-mode {
+  animation: wiring-mode-glow 2s ease-in-out infinite;
+}
+
+@keyframes wiring-mode-glow {
+  0%, 100% { 
+    background-color: #44ff44;
+    box-shadow: 0 0 4px #44ff44;
+  }
+  50% { 
+    background-color: #88ff88;
+    box-shadow: 0 0 12px #44ff44;
+  }
+}
+
+.wire-pin:hover {
+  transform: scale(1.8);
+  z-index: 300;
+}
+
+.wire-pin.source-pin:hover {
+  background-color: #ff6666 !important;
+  box-shadow: 0 0 16px #ff4444;
+}
+
+.wire-pin.wiring-mode:hover {
+  background-color: #66ff66 !important;
+  box-shadow: 0 0 16px #44ff44;
+}
+
+/* Wire connection animations */
+.wire-svg path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: wire-draw 0.5s ease-out forwards;
+}
+
+@keyframes wire-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Active wire (being drawn) */
+.wire-svg line[stroke="#ff4444"] {
+  animation: active-wire-pulse 1s ease-in-out infinite;
+}
+
+@keyframes active-wire-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Wiring instructions overlay */
+.wiring-instructions {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,68,68,0.95);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(255,68,68,0.3);
+  animation: wiring-instructions-appear 0.3s ease;
+  z-index: 1000;
+}
+
+@keyframes wiring-instructions-appear {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+/* Wire colors */
+.wire-svg path[stroke="green"] {
+  stroke: #28a745;
+}
+
+.wire-svg path[stroke="red"] {
+  stroke: #dc3545;
+}
+
+.wire-svg path[stroke="blue"] {
+  stroke: #007bff;
+}
+
+.wire-svg path[stroke="yellow"] {
+  stroke: #ffc107;
+}
+
+.wire-svg path[stroke="purple"] {
+  stroke: #6f42c1;
+}
+
+.wire-svg path[stroke="orange"] {
+  stroke: #fd7e14;
+}
+
+/* Wire hover effects */
+.wire-svg path:hover {
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+/* Connection points indicator */
+.connection-indicator {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #28a745;
+  border: 2px solid white;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  z-index: 150;
+}
+
+/* Wire deletion mode */
+.wire-system.delete-mode .wire-svg path {
+  stroke: #dc3545 !important;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+.wire-system.delete-mode .wire-svg path:hover {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 4px #dc3545);
+}
+
+/* Grid snap indicators for wiring */
+.snap-indicator {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: rgba(0,123,255,0.5);
+  border: 1px solid #007bff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: snap-indicator-pulse 0.3s ease-in-out;
+  z-index: 100;
+}
+
+@keyframes snap-indicator-pulse {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
